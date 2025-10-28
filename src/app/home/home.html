@@ -1,0 +1,69 @@
+<div class="container py-5">
+  <div class="card shadow-lg border-0">
+    <div class="card-header bg-primary text-white text-center">
+      <h2 class="mb-0">Sistema de Reserva de Viagens</h2>
+    </div>
+
+    <div class="card-body p-4">
+      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+
+        <div class="mb-3">
+          <label class="form-label">Destino *</label>
+          <select class="form-select" formControlName="destino">
+            <option value="" disabled>Selecione um destino...</option>
+            <option *ngFor="let d of destinos" [value]="d">{{ d }}</option>
+          </select>
+          <div class="text-danger small" *ngIf="c('destino').hasError('required') && (c('destino').touched || c('destino').dirty)">
+            Campo obrigatório.
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Data de Ida *</label>
+            <input type="date" class="form-control" formControlName="ida">
+            <div class="text-danger small" *ngIf="c('ida').hasError('required') && (c('ida').touched || c('ida').dirty)">
+              Campo obrigatório.
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Data de Volta *</label>
+            <input type="date" class="form-control" formControlName="volta">
+            <div class="text-danger small" *ngIf="c('volta').hasError('required') && (c('volta').touched || c('volta').dirty)">
+              Campo obrigatório.
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Número de Passageiros (1–5) *</label>
+          <input type="number" min="1" max="5" class="form-control" formControlName="passageiros">
+          <div class="text-danger small" *ngIf="(c('passageiros').hasError('min') || c('passageiros').hasError('max')) && (c('passageiros').touched || c('passageiros').dirty)">
+            O número de passageiros deve estar entre 1 e 5.
+          </div>
+          <div class="text-danger small" *ngIf="c('passageiros').hasError('required') && (c('passageiros').touched || c('passageiros').dirty)">
+            Campo obrigatório.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">E-mail de Contato *</label>
+          <input type="email" placeholder="exemplo@dominio.com" class="form-control" formControlName="email">
+          <div class="text-danger small" *ngIf="c('email').hasError('email') && (c('email').touched || c('email').dirty)">
+            Insira um e-mail válido.
+          </div>
+          <div class="text-danger small" *ngIf="c('email').hasError('required') && (c('email').touched || c('email').dirty)">
+            Campo obrigatório.
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-success px-4 py-2" [disabled]="form.invalid">
+            Reservar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
